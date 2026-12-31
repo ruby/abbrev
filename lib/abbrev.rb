@@ -76,7 +76,8 @@ module Abbrev
     seen = Hash.new(0)
 
     if pattern.is_a?(String)
-      pattern = /\A#{Regexp.quote(pattern)}/  # regard as a prefix
+      prefix = pattern
+      pattern = nil
     end
 
     words.each do |word|
@@ -84,6 +85,7 @@ module Abbrev
       word.size.downto(1) { |len|
         abbrev = word[0...len]
 
+        next if prefix && !abbrev.start_with?(prefix)
         next if pattern && pattern !~ abbrev
 
         case seen[abbrev] += 1
@@ -98,6 +100,7 @@ module Abbrev
     end
 
     words.each do |word|
+      next if prefix && !word.start_with?(prefix)
       next if pattern && pattern !~ word
 
       table[word] = word
