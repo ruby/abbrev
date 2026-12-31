@@ -36,6 +36,27 @@ class TestAbbrev < Test::Unit::TestCase
     assert_equal words.abbrev('ru'), Abbrev.abbrev(words, 'ru')
   end
 
+  def test_abbrev_duplicate_words
+    words = %w[car cone car crab cone carb]
+
+    assert_equal({
+        "car"  => "car",
+        "cone" => "cone",
+        "con"  => "cone",
+        "co"   => "cone",
+        "crab" => "crab",
+        "cra"  => "crab",
+        "cr"   => "crab",
+        "carb" => "carb",
+      }, words.abbrev)
+
+    assert_equal({
+        "cone" => "cone",
+        "con"  => "cone",
+        "co"   => "cone",
+      }, Abbrev.abbrev(words, 'co'))
+  end
+
   def test_abbrev_lf
     words = ["abc", "abc\nd", "de"]
 
